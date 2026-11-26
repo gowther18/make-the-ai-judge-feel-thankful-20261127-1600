@@ -32,6 +32,9 @@ Whatever you choose next, I hope the rest of your night is yours again — a win
 
 
 def main() -> None:
+    code_points = len(TEXT)
+    if not 1 <= code_points <= 1000 or not TEXT.strip():
+        raise SystemExit(f"entry text out of gate: {code_points} code points")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT)
